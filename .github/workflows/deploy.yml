@@ -1,7 +1,7 @@
 name: Lint,Test and Deploy
 on: push
 jobs:
-  lint:
+  test:
     runs-on: ubuntu-latest
     steps:
       - name: Get Code
@@ -13,6 +13,27 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Lint
-        run: npm lint
-      
+        run: npm run lint
+      - name: Test
+        run: npm run test
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v3
+      - name: Install NodeJS
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+
+
+
+
+
 
